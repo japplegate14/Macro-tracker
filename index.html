@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Split — Macro Tracker</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Split">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#121316">
+<link rel="apple-touch-icon" href="data:image/png;base64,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AIQiAAAgFAEAAKEIAAAIRQAAQCgCAABCEQAAEIoAAIBQBAAAhCIAACAUAQAAoQgAAAhFAABAKAIAAEIRAAAQigAAgFAEAACEIgAAIBQBAAChCAAACEUAAEAoAgAAQhEAABCKAACAUAQAAIQiAAAgFAEAAKEIAAAIRQAAQCgCAABCEQAAEIoAAIBQBAAAhCIAACAUAQAAoQgAAAhFAABAKAIAAEIRAAAQigAAgFAEAACEIgAAIBQBAAChCAAACEUAAEAoAgAAQhEAABCKAACAUAQAAIQiAAAgFAEAAKEIAAAIRQAAQCgCAABCEQAAEIoAAIBQBAAAhCIAACAUAQAAoQgAAAhFAABAKAIAAEIRAAAQigAAgFAEAACEIgAAIBQBAAChCAAACEUAAEAoAgAAQhEAABCKAACAUAQAAIQiAAAgFAEAAKEIAAAIRQAAQCgCAABCEQAAEIoAAIBQBAAAhCIAACAUAQAAoQgAAAhFAABAKAIAAEIRAAAQigAAgFAEAACEIgAAIBQBAAChCAAACEUAAEAoAgAAQhEAABCKAACAUAQAAIQiAAAgFAEAAKEIAAAIRQAAQCgCAABCEQAAEIoAAIBQBAAAhCIAACAUAQAAoQgAAAhFAABAKAIAAEIRAAAQigAAgFAEAACEIgAAIBQBAAChCAAACEUAAEAoAgAAQhEAABCKAACAUAQAAIQiAAAgFAEAAKEIAAAIRQAAQCgCAABCEQAAEIoAAIBQBAAAhCIAACAUAQAAoQgAAAhFAABAKAIAAEIRAAAQigAAgFAEAACEIgAAIBQBAAChCAAACEUAAEAoAgAAQhEAABCKAACAUAQAAIQiAAAgFAEAAKEIAAAIRQAAQCgCAABCEQAAEIoAAIBQBAAAhCIAACAUAQAAoQgAAAhFAABAKAIAAEIRAAAQigAAgFAEAACEIgAAIBQBAAChCAAACEUAAEAoAgAAQhEAABCKAACAUAQAAIQiAAAgFAEAAKEIAAAIRQAAQCgCAABCEQAAEIoAAIBQBAAAhCIAACAUAQAAoQgAAAhFAABAKAIAAEL9F93fjnmHDBbCAAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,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AIQiAAAgFAEAAKEIAAAIRQAAQCgCAABCEQAAEIoAAIBQBAAAhCIAACAUAQAAoQgAAAhFAABAKAIAAEIRAAAQigAAgFAEAACEIgAAIBQBAAChCAAACEUAAEAoAgAAQhEAABCKAACAUAQAAIQiAAAgFAEAAKEIAAAIRQAAQCgCAABCEQAAEIoAAIBQBAAAhCIAACAUAQAAoQgAAAhFAABAKAIAAEIRAAAQigAAgFAEAACEIgAAIBQBAAChCAAACEUAAEAoAgAAQhEAABCKAACAUAQAAIQiAAAgFAEAAKEIAAAIRQAAQCgCAABCEQAAEIoAAIBQBAAAhCIAACAUAQAAoQgAAAhFAABAKAIAAEIRAAAQigAAgFAEAACEIgAAIBQBAAChCAAACEUAAEAoAgAAQhEAABCKAACAUAQAAIQiAAAgFAEAAKEIAAAIRQAAQCgCAABCEQAAEIoAAIBQBAAAhCIAACAUAQAAoQgAAAhFAABAKAIAAEIRAAAQigAAgFAEAACEIgAAIBQBAAChCAAACEUAAEAoAgAAQhEAABCKAACAUAQAAIQiAAAgFAEAAKEIAAAIRQAAQCgCAABCEQAAEIoAAIBQBAAAhCIAACAUAQAAoQgAAAhFAABAKAIAAEIRAAAQigAAgFAEAACEIgAAIBQBAAChCAAACEUAAEAoAgAAQhEAABCKAACAUAQAAIQiAAAgFAEAAKEIAAAIRQAAQCgCAABCEQAAEIoAAIBQBAAAhCIAACAUAQAAoQgAAAhFAABAKAIAAEIRAAAQigAAgFAEAACEIgAAIBQBAAChCAAACEUAAEAoAgAAQhEAABCKAACAUAQAAIQiAAAgFAEAAKEIAAAIRQAAQCgCAABCEQAAEIoAAIBQBAAAhCIAACAUAQAAoQgAAAhFAABAKAIAAEIRAAAQigAAgFAEAACEIgAAIBQBAAChCAAACEUAAEAoAgAAQhEAABCKAACAUAQAAIQiAAAgFAEAAKEIAAAIRQAAQCgCAABCEQAAEIoAAIBQBAAAhCIAACAUAQAAoQgAAAhFAABAKAIAAEL9F93fjnmHDBbCAAAAAElFTkSuQmCC">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Split - Macro Tracker","short_name":"Split","display":"standalone","background_color":"%23121316","theme_color":"%23121316","start_url":"."}'>
+<style>
+  :root{
+    --bg: #121316;
+    --surface: #1B1D22;
+    --surface-2: #23262C;
+    --border: #2E3138;
+    --text: #F2F1EC;
+    --text-dim: #8B909A;
+    --accent: #FF5A2E;
+    --accent-2: #C9FF3D;
+    --julia: #FF5A2E;
+    --austin: #4FA8FF;
+    --danger: #E5484D;
+    --radius: 14px;
+    font-size: 16px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom: 84px;
+  }
+  .mono{ font-family:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace; font-variant-numeric: tabular-nums; }
+
+  header.top{
+    padding: 18px 18px 0 18px;
+  }
+  .brand{
+    display:flex; align-items:baseline; justify-content:space-between;
+  }
+  .brand h1{
+    font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase;
+    font-weight: 700; margin:0; color: var(--text-dim);
+  }
+  .brand h1 span{ color: var(--accent-2); }
+  .date-nav{
+    display:flex; align-items:center; gap:10px; margin-top:6px;
+  }
+  .date-nav button{
+    background:none; border:none; color:var(--text-dim); font-size:20px; padding:4px 8px; cursor:pointer;
+  }
+  .date-label{ font-size:22px; font-weight:700; letter-spacing:-0.01em; flex:1; }
+  .date-label .sub{ font-size: 12px; color:var(--text-dim); font-weight:500; display:block; margin-top:1px; letter-spacing:0.02em;}
+
+  .person-toggle{
+    display:flex; gap:8px; margin: 16px 18px 0 18px;
+  }
+  .person-toggle button{
+    flex:1; padding: 10px 0; border-radius: 999px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--text-dim); font-weight:700; font-size:14px;
+    letter-spacing:0.03em; text-transform:uppercase; cursor:pointer; transition: all .15s ease;
+  }
+  .person-toggle button.active[data-p="julia"]{ background: rgba(255,90,46,0.14); border-color: var(--julia); color: var(--julia); }
+  .person-toggle button.active[data-p="austin"]{ background: rgba(79,168,255,0.14); border-color: var(--austin); color: var(--austin); }
+
+  main{ padding: 16px 18px 0 18px; }
+
+  .lane-card{
+    background: var(--surface); border:1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; margin-bottom: 12px;
+  }
+  .lane{ margin-bottom: 14px; }
+  .lane:last-child{ margin-bottom:0; }
+  .lane-head{
+    display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;
+  }
+  .lane-name{ font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-dim); font-weight:700; }
+  .lane-num{ font-size:14px; font-weight:700; }
+  .lane-num .over{ color: var(--danger); }
+  .track{
+    height:8px; border-radius:5px; background: var(--surface-2); overflow:hidden; position:relative;
+  }
+  .track > i{
+    display:block; height:100%; border-radius:5px; transition: width .3s ease;
+  }
+  .lane[data-m="cal"] .track > i{ background: var(--accent-2); }
+  .lane[data-m="protein"] .track > i{ background: #FF9E6D; }
+  .lane[data-m="carbs"] .track > i{ background: #6DD3FF; }
+  .lane[data-m="fat"] .track > i{ background: #E0B4FF; }
+  .lane[data-m="fiber"] .track > i{ background: #A8E890; }
+
+  .section-title{
+    font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-dim);
+    font-weight:700; margin: 22px 0 10px 0; display:flex; justify-content:space-between; align-items:center;
+  }
+  .entry{
+    display:flex; align-items:center; gap:12px; padding:12px 14px; background:var(--surface);
+    border:1px solid var(--border); border-radius:12px; margin-bottom:8px;
+  }
+  .entry .info{ flex:1; min-width:0; }
+  .entry .name{ font-weight:600; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .entry .macros{ font-size:12px; color:var(--text-dim); margin-top:2px; }
+  .entry button.del{
+    background:none; border:none; color:var(--text-dim); font-size:18px; cursor:pointer; padding:4px 6px;
+  }
+  .empty{
+    text-align:center; color:var(--text-dim); font-size:13.5px; padding: 22px 10px;
+    border: 1.5px dashed var(--border); border-radius:12px;
+  }
+
+  .fab{
+    position:fixed; right:20px; bottom:88px; width:56px; height:56px; border-radius:50%;
+    background: var(--accent-2); color:#14161A; font-size:28px; font-weight:800; border:none;
+    box-shadow: 0 6px 20px rgba(0,0,0,.4); cursor:pointer; z-index:20;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  nav.tabs{
+    position:fixed; bottom:0; left:0; right:0; display:flex; background: var(--surface);
+    border-top:1px solid var(--border); z-index:15;
+  }
+  nav.tabs button{
+    flex:1; background:none; border:none; color:var(--text-dim); padding: 12px 0 10px 0;
+    font-size:11px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; cursor:pointer;
+  }
+  nav.tabs button.active{ color: var(--accent-2); }
+
+  .card{
+    background: var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:14px; margin-bottom:10px;
+  }
+  .card .name{ font-weight:700; font-size:15px; }
+  .card .macros{ font-size:12.5px; color:var(--text-dim); margin-top:4px; }
+  .card-actions{ display:flex; gap:8px; margin-top:10px; }
+  .btn{
+    border-radius:9px; border:1px solid var(--border); background:var(--surface-2); color:var(--text);
+    padding:8px 12px; font-size:13px; font-weight:600; cursor:pointer;
+  }
+  .btn.primary{ background: var(--accent-2); color:#14161A; border-color: var(--accent-2); }
+  .btn.danger{ color: var(--danger); border-color: var(--danger); background:transparent; }
+  .btn.block{ width:100%; text-align:center; padding:12px; }
+
+  .overlay{
+    position:fixed; inset:0; background: rgba(8,9,10,.72); z-index:30; display:none;
+    align-items:flex-end; justify-content:center;
+  }
+  .overlay.open{ display:flex; }
+  .sheet{
+    background: var(--bg); width:100%; max-width:520px; border-radius: 20px 20px 0 0;
+    padding: 18px 18px 26px 18px; max-height:88vh; overflow-y:auto; border-top:1px solid var(--border);
+  }
+  .sheet h2{ font-size:17px; margin:0 0 14px 0; }
+  .sheet-tabs{ display:flex; gap:8px; margin-bottom:14px; }
+  .sheet-tabs button{
+    flex:1; padding:9px 0; border-radius:9px; border:1px solid var(--border); background:var(--surface);
+    color:var(--text-dim); font-weight:700; font-size:12.5px; cursor:pointer; text-transform:uppercase; letter-spacing:.03em;
+  }
+  .sheet-tabs button.active{ background: var(--surface-2); color:var(--text); border-color: var(--text-dim); }
+  .field{ margin-bottom:12px; }
+  .field label{ display:block; font-size:12px; color:var(--text-dim); margin-bottom:5px; font-weight:600; text-transform:uppercase; letter-spacing:.04em;}
+  .field input, .field select{
+    width:100%; background: var(--surface); border:1px solid var(--border); border-radius:9px;
+    color:var(--text); padding:11px 12px; font-size:15px;
+  }
+  .row2{ display:flex; gap:10px; }
+  .row2 > .field{ flex:1; }
+  .search-list{ max-height:280px; overflow-y:auto; margin-top:6px; }
+  .pick{
+    display:flex; justify-content:space-between; align-items:center; padding:12px 4px;
+    border-bottom:1px solid var(--border); cursor:pointer;
+  }
+  .pick:last-child{ border-bottom:none; }
+  .pick .n{ font-weight:600; font-size:14.5px; }
+  .pick .m{ font-size:11.5px; color:var(--text-dim); }
+  .stepper{ display:flex; align-items:center; gap:12px; justify-content:center; margin: 6px 0 16px 0; }
+  .stepper button{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--border); background:var(--surface-2);
+    color:var(--text); font-size:18px; cursor:pointer;
+  }
+  .stepper .val{ font-size:17px; font-weight:700; min-width:70px; text-align:center; }
+  .close-x{ position:absolute; top:16px; right:18px; background:none; border:none; color:var(--text-dim); font-size:22px; cursor:pointer; }
+  .sheet{ position:relative; }
+  .trend-table{ width:100%; border-collapse:collapse; margin-top:8px; }
+  .trend-table th{ font-size:10px; text-transform:uppercase; color:var(--text-dim); font-weight:700; padding:4px 3px; text-align:center; letter-spacing:.02em; }
+  .trend-table th:first-child{ text-align:left; }
+  .trend-table td{ padding:5px 3px; text-align:center; font-size:12.5px; }
+  .trend-table td:first-child{ text-align:left; font-weight:600; font-size:12px; white-space:nowrap; }
+  .trend-cell{ border-radius:7px; padding:5px 2px; font-family:"SF Mono","JetBrains Mono",Menlo,monospace; font-variant-numeric:tabular-nums; }
+  .trend-cell.ok{ background: rgba(168,232,144,0.16); color:#A8E890; }
+  .trend-cell.under{ background: rgba(224,180,60,0.16); color:#E0B43C; }
+  .trend-cell.over{ background: rgba(229,72,77,0.16); color:#EF7A7E; }
+  .trend-cell.none{ background: var(--surface-2); color: var(--text-dim); }
+  .week-summary{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:16px; }
+  .week-stat{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; }
+  .week-stat .m-label{ font-size:11px; text-transform:uppercase; color:var(--text-dim); font-weight:700; letter-spacing:.05em; }
+  .week-stat .m-avg{ font-size:19px; font-weight:700; margin-top:4px; }
+  .week-stat .m-delta{ font-size:12px; margin-top:2px; font-weight:600; }
+  .m-delta.under{ color:#E0B43C; }
+  .m-delta.over{ color:#EF7A7E; }
+  .m-delta.ok{ color:#A8E890; }
+  .legend{ display:flex; gap:14px; margin-top:10px; font-size:11px; color:var(--text-dim); }
+  .legend span{ display:inline-flex; align-items:center; gap:5px; }
+  .legend i{ width:9px; height:9px; border-radius:3px; display:inline-block; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><h1>Split <span>/ Hyrox Tracker</span></h1></div>
+  <div class="date-nav">
+    <button onclick="shiftDate(-1)">‹</button>
+    <div class="date-label" id="dateLabel">Today<span class="sub" id="dateSub"></span></div>
+    <button onclick="shiftDate(1)">›</button>
+  </div>
+</header>
+
+<div class="person-toggle">
+  <button data-p="julia" onclick="setPerson('julia')">Julia</button>
+  <button data-p="austin" onclick="setPerson('austin')">Austin</button>
+</div>
+
+<main id="todayView">
+  <div class="lane-card" id="laneCard"></div>
+  <div class="section-title">Logged today</div>
+  <div id="entryList"></div>
+</main>
+
+<main id="recipesView" style="display:none;">
+  <div class="section-title">Saved recipes<span style="display:flex; gap:8px;"><button class="btn" onclick="openImportForm()">Paste from Claude</button><button class="btn primary" onclick="openRecipeForm()">+ New</button></span></div>
+  <div id="recipeList"></div>
+</main>
+
+<main id="ingredientsView" style="display:none;">
+  <div class="section-title">Ingredients<button class="btn primary" onclick="openIngredientForm()">+ New</button></div>
+  <div id="ingredientList"></div>
+</main>
+
+<main id="trendsView" style="display:none;">
+  <div id="trendsContent"></div>
+</main>
+
+<button class="fab" id="fab" onclick="openAddSheet()">+</button>
+
+<nav class="tabs">
+  <button class="active" data-tab="today" onclick="switchTab('today')">Today</button>
+  <button data-tab="trends" onclick="switchTab('trends')">Trends</button>
+  <button data-tab="recipes" onclick="switchTab('recipes')">Recipes</button>
+  <button data-tab="ingredients" onclick="switchTab('ingredients')">Ingredients</button>
+</nav>
+
+<!-- Add entry sheet -->
+<div class="overlay" id="addOverlay">
+  <div class="sheet">
+    <button class="close-x" onclick="closeSheet('addOverlay')">✕</button>
+    <h2>Add to log</h2>
+    <div class="sheet-tabs">
+      <button class="active" data-atab="recipe" onclick="switchAddTab('recipe')">Recipe</button>
+      <button data-atab="ingredient" onclick="switchAddTab('ingredient')">Ingredient</button>
+      <button data-atab="custom" onclick="switchAddTab('custom')">Custom</button>
+    </div>
+
+    <div id="addRecipePane">
+      <div class="field"><input id="recipeSearch" placeholder="Search recipes…" oninput="renderPickList('recipe')"></div>
+      <div class="search-list" id="recipePickList"></div>
+    </div>
+
+    <div id="addIngredientPane" style="display:none;">
+      <div class="field"><input id="ingredientSearch" placeholder="Search ingredients…" oninput="renderPickList('ingredient')"></div>
+      <div class="search-list" id="ingredientPickList"></div>
+    </div>
+
+    <div id="addCustomPane" style="display:none;">
+      <div class="field"><label>Name</label><input id="customName" placeholder="e.g. Protein shake"></div>
+      <div class="row2">
+        <div class="field"><label>Calories</label><input id="customCal" type="number" inputmode="decimal"></div>
+        <div class="field"><label>Protein g</label><input id="customP" type="number" inputmode="decimal"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Carbs g</label><input id="customC" type="number" inputmode="decimal"></div>
+        <div class="field"><label>Fat g</label><input id="customF" type="number" inputmode="decimal"></div>
+      </div>
+      <div class="field"><label>Fiber g</label><input id="customFib" type="number" inputmode="decimal"></div>
+      <button class="btn primary block" onclick="logCustom()">Log it</button>
+    </div>
+  </div>
+</div>
+
+<!-- Quantity picker sheet -->
+<div class="overlay" id="qtyOverlay">
+  <div class="sheet">
+    <button class="close-x" onclick="closeSheet('qtyOverlay')">✕</button>
+    <h2 id="qtyTitle">How much?</h2>
+    <div id="qtyBody"></div>
+  </div>
+</div>
+
+<!-- Import recipe sheet -->
+<div class="overlay" id="importOverlay">
+  <div class="sheet">
+    <button class="close-x" onclick="closeSheet('importOverlay')">✕</button>
+    <h2>Paste recipe from Claude</h2>
+    <p style="font-size:13px; color:var(--text-dim); margin-top:-6px;">Paste the code block Claude gives you for a new recipe, then tap Import. It'll appear in your recipe list right away.</p>
+    <div class="field"><textarea id="importText" rows="7" placeholder='{"name":"Austin - 3","calories":650,"protein":55,"carbs":60,"fat":18,"fiber":9}' style="width:100%; background:var(--surface); border:1px solid var(--border); border-radius:9px; color:var(--text); padding:11px 12px; font-size:14px; font-family:monospace;"></textarea></div>
+    <div id="importError" style="color:var(--danger); font-size:12.5px; margin-bottom:8px; display:none;"></div>
+    <button class="btn primary block" onclick="importRecipes()">Import</button>
+  </div>
+</div>
+
+<!-- Recipe form sheet -->
+<div class="overlay" id="recipeFormOverlay">
+  <div class="sheet">
+    <button class="close-x" onclick="closeSheet('recipeFormOverlay')">✕</button>
+    <h2>New recipe</h2>
+    <div class="field"><label>Name</label><input id="rfName" placeholder='e.g. "Austin - 3"'></div>
+    <div class="row2">
+      <div class="field"><label>Calories</label><input id="rfCal" type="number" inputmode="decimal"></div>
+      <div class="field"><label>Protein g</label><input id="rfP" type="number" inputmode="decimal"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Carbs g</label><input id="rfC" type="number" inputmode="decimal"></div>
+      <div class="field"><label>Fat g</label><input id="rfF" type="number" inputmode="decimal"></div>
+    </div>
+    <div class="field"><label>Fiber g</label><input id="rfFib" type="number" inputmode="decimal"></div>
+    <button class="btn primary block" onclick="saveRecipe()">Save recipe</button>
+  </div>
+</div>
+
+<!-- Ingredient form sheet -->
+<div class="overlay" id="ingredientFormOverlay">
+  <div class="sheet">
+    <button class="close-x" onclick="closeSheet('ingredientFormOverlay')">✕</button>
+    <h2>New ingredient</h2>
+    <div class="field"><label>Name</label><input id="ifName" placeholder="e.g. Chicken breast, cooked"></div>
+    <div class="row2">
+      <div class="field"><label>Per amount</label><input id="ifAmt" type="number" inputmode="decimal" value="100"></div>
+      <div class="field"><label>Unit</label><input id="ifUnit" placeholder="g / oz / cup / egg"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Calories</label><input id="ifCal" type="number" inputmode="decimal"></div>
+      <div class="field"><label>Protein g</label><input id="ifP" type="number" inputmode="decimal"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Carbs g</label><input id="ifC" type="number" inputmode="decimal"></div>
+      <div class="field"><label>Fat g</label><input id="ifF" type="number" inputmode="decimal"></div>
+    </div>
+    <div class="field"><label>Fiber g</label><input id="ifFib" type="number" inputmode="decimal"></div>
+    <button class="btn primary block" onclick="saveIngredient()">Save ingredient</button>
+  </div>
+</div>
+
+<script>
+const TARGETS = {
+  julia:  { calories: 2100, protein: 135, carbs: 190, fat: 75, fiber: 28 },
+  austin: { calories: 2300, protein: 200, carbs: 200, fat: 78, fiber: 34 }
+};
+const METRIC_LABEL = { calories:'Calories', protein:'Protein', carbs:'Carbs', fat:'Fat', fiber:'Fiber' };
+const METRIC_UNIT  = { calories:'', protein:'g', carbs:'g', fat:'g', fiber:'g' };
+
+let state = {
+  person: 'julia',
+  date: new Date(),
+  recipes: [],
+  ingredients: [],
+  log: {}, // per current date
+  pendingPick: null
+};
+
+function dateKey(d){
+  return d.toISOString().slice(0,10);
+}
+function fmtDateLabel(d){
+  const today = new Date(); const t = dateKey(today);
+  const k = dateKey(d);
+  const yest = new Date(today); yest.setDate(yest.getDate()-1);
+  if(k === t) return { main:'Today', sub: d.toLocaleDateString(undefined,{weekday:'long', month:'short', day:'numeric'}) };
+  if(k === dateKey(yest)) return { main:'Yesterday', sub: d.toLocaleDateString(undefined,{weekday:'long', month:'short', day:'numeric'}) };
+  return { main: d.toLocaleDateString(undefined,{weekday:'long'}), sub: d.toLocaleDateString(undefined,{month:'short', day:'numeric', year:'numeric'}) };
+}
+
+const FIREBASE_DB = 'https://hyrox-tracker-de3f5-default-rtdb.firebaseio.com';
+
+async function safeGet(key){
+  try{
+    const r = await fetch(`${FIREBASE_DB}/${key}.json`);
+    if(!r.ok) return null;
+    const text = await r.text();
+    if(!text || text === 'null') return null;
+    return JSON.parse(text);
+  }catch(e){ console.error('firebase get failed', key, e); return null; }
+}
+async function safeSet(key, val){
+  try{
+    await fetch(`${FIREBASE_DB}/${key}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(val)
+    });
+  }catch(e){ console.error('firebase set failed', key, e); }
+}
+
+async function loadLibrary(){
+  const lib = await safeGet('library');
+  state.recipes = lib?.recipes || [];
+  state.ingredients = lib?.ingredients || [];
+}
+async function saveLibrary(){
+  await safeSet('library', { recipes: state.recipes, ingredients: state.ingredients });
+}
+async function loadLog(){
+  const l = await safeGet('log/' + dateKey(state.date));
+  state.log = l || { julia: [], austin: [] };
+}
+async function saveLog(){
+  await safeSet('log/' + dateKey(state.date), state.log);
+}
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+function shiftDate(n){
+  state.date.setDate(state.date.getDate()+n);
+  refreshDate();
+}
+async function refreshDate(){
+  const { main, sub } = fmtDateLabel(state.date);
+  document.getElementById('dateLabel').innerHTML = main + '<span class="sub" id="dateSub">'+sub+'</span>';
+  await loadLog();
+  renderToday();
+}
+
+function setPerson(p){
+  state.person = p;
+  document.querySelectorAll('.person-toggle button').forEach(b=>b.classList.toggle('active', b.dataset.p===p));
+  renderToday();
+  const trendsActive = document.querySelector('nav.tabs button[data-tab="trends"]').classList.contains('active');
+  if(trendsActive) renderTrends();
+}
+
+function switchTab(tab){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  document.getElementById('todayView').style.display = tab==='today' ? '' : 'none';
+  document.getElementById('trendsView').style.display = tab==='trends' ? '' : 'none';
+  document.getElementById('recipesView').style.display = tab==='recipes' ? '' : 'none';
+  document.getElementById('ingredientsView').style.display = tab==='ingredients' ? '' : 'none';
+  document.getElementById('fab').style.display = tab==='today' ? 'flex' : 'none';
+  if(tab==='recipes') renderRecipeManageList();
+  if(tab==='ingredients') renderIngredientManageList();
+  if(tab==='trends') renderTrends();
+}
+
+function sumEntries(entries){
+  const t = { calories:0, protein:0, carbs:0, fat:0, fiber:0 };
+  entries.forEach(e=>{
+    t.calories += e.calories; t.protein += e.protein; t.carbs += e.carbs; t.fat += e.fat; t.fiber += e.fiber;
+  });
+  return t;
+}
+
+function renderToday(){
+  const entries = state.log[state.person] || [];
+  const totals = sumEntries(entries);
+  const targets = TARGETS[state.person];
+  const laneCard = document.getElementById('laneCard');
+  laneCard.innerHTML = Object.keys(targets).map(m=>{
+    const cur = Math.round(totals[m]);
+    const tgt = targets[m];
+    const pct = Math.min(100, (cur/tgt)*100);
+    const over = cur > tgt;
+    return `<div class="lane" data-m="${m==='calories'?'cal':m}">
+      <div class="lane-head">
+        <span class="lane-name">${METRIC_LABEL[m]}</span>
+        <span class="lane-num mono">${over?'<span class=\"over\">':''}${cur}${over?'</span>':''} <span style="color:var(--text-dim)">/ ${tgt}${METRIC_UNIT[m]}</span></span>
+      </div>
+      <div class="track"><i style="width:${pct}%"></i></div>
+    </div>`;
+  }).join('');
+
+  const list = document.getElementById('entryList');
+  if(entries.length===0){
+    list.innerHTML = `<div class="empty">Nothing logged yet for ${state.person === 'julia' ? 'Julia' : 'Austin'}. Tap + to add a recipe or ingredient.</div>`;
+  } else {
+    list.innerHTML = entries.map(e=>`
+      <div class="entry">
+        <div class="info">
+          <div class="name">${e.name}</div>
+          <div class="macros mono">${Math.round(e.calories)} cal · P${Math.round(e.protein)} C${Math.round(e.carbs)} F${Math.round(e.fat)} · Fib ${Math.round(e.fiber)}</div>
+        </div>
+        <button class="del" onclick="deleteEntry('${e.id}')">✕</button>
+      </div>`).join('');
+  }
+}
+
+async function deleteEntry(id){
+  state.log[state.person] = (state.log[state.person]||[]).filter(e=>e.id!==id);
+  await saveLog();
+  renderToday();
+}
+
+async function logEntryObject(obj){
+  if(!state.log[state.person]) state.log[state.person] = [];
+  state.log[state.person].push(obj);
+  await saveLog();
+  renderToday();
+}
+
+async function renderTrends(){
+  const person = state.person;
+  const targets = TARGETS[person];
+  const metrics = ['calories','protein','carbs','fat','fiber'];
+  const short = { calories:'Cal', protein:'Pro', carbs:'Carb', fat:'Fat', fiber:'Fib' };
+  const today = new Date();
+  const days = [];
+  for(let i=6;i>=0;i--){ const d = new Date(today); d.setDate(d.getDate()-i); days.push(d); }
+
+  const rows = [];
+  for(const d of days){
+    const l = await safeGet('log/' + dateKey(d));
+    const entries = (l && l[person]) ? l[person] : null;
+    rows.push({ date: d, totals: entries ? sumEntries(entries) : null });
+  }
+
+  function classify(actual, target){
+    const pct = actual / target;
+    if(pct < 0.9) return 'under';
+    if(pct > 1.1) return 'over';
+    return 'ok';
+  }
+
+  let tableHtml = `<table class="trend-table"><thead><tr><th>Day</th>${metrics.map(m=>`<th>${short[m]}</th>`).join('')}</tr></thead><tbody>`;
+  rows.forEach(row=>{
+    const label = row.date.toLocaleDateString(undefined,{weekday:'short'});
+    tableHtml += `<tr><td>${label}</td>`;
+    metrics.forEach(m=>{
+      if(!row.totals){
+        tableHtml += `<td><span class="trend-cell none">–</span></td>`;
+      } else {
+        const pct = Math.round((row.totals[m]/targets[m])*100);
+        const cls = classify(row.totals[m], targets[m]);
+        tableHtml += `<td><span class="trend-cell ${cls}">${pct}%</span></td>`;
+      }
+    });
+    tableHtml += `</tr>`;
+  });
+  tableHtml += `</tbody></table>
+  <div class="legend">
+    <span><i style="background:#A8E890"></i>On target (±10%)</span>
+    <span><i style="background:#E0B43C"></i>Under</span>
+    <span><i style="background:#EF7A7E"></i>Over</span>
+  </div>`;
+
+  const loggedRows = rows.filter(r=>r.totals);
+  let summaryHtml = `<div class="week-summary">`;
+  metrics.forEach(m=>{
+    if(loggedRows.length===0){
+      summaryHtml += `<div class="week-stat"><div class="m-label">${METRIC_LABEL[m]}</div><div class="m-avg mono">—</div></div>`;
+      return;
+    }
+    const avgActual = loggedRows.reduce((s,r)=>s+r.totals[m],0)/loggedRows.length;
+    const target = targets[m];
+    const delta = avgActual - target;
+    const cls = classify(avgActual, target);
+    const deltaLabel = delta>=0 ? `+${Math.round(delta)}` : `${Math.round(delta)}`;
+    summaryHtml += `<div class="week-stat">
+      <div class="m-label">${METRIC_LABEL[m]}</div>
+      <div class="m-avg mono">${Math.round(avgActual)}${METRIC_UNIT[m]} <span style="color:var(--text-dim); font-size:13px;">/ ${target}</span></div>
+      <div class="m-delta ${cls}">${deltaLabel}${METRIC_UNIT[m]} avg/day ${delta>=0?'over':'under'}</div>
+    </div>`;
+  });
+  summaryHtml += `</div>`;
+
+  const headNote = loggedRows.length < 7
+    ? `<div class="empty" style="margin-bottom:4px;">Logged ${loggedRows.length} of the last 7 days for ${person==='julia'?'Julia':'Austin'}.</div>`
+    : '';
+
+  document.getElementById('trendsContent').innerHTML = `
+    <div class="section-title" style="margin-top:0;">Last 7 days</div>
+    ${headNote}
+    <div class="lane-card">${tableHtml}</div>
+    <div class="section-title">Weekly average vs. target</div>
+    ${summaryHtml}
+  `;
+}
+
+// ---- Add sheet ----
+function openAddSheet(){
+  document.getElementById('addOverlay').classList.add('open');
+  switchAddTab('recipe');
+}
+function closeSheet(id){ document.getElementById(id).classList.remove('open'); }
+
+function switchAddTab(t){
+  document.querySelectorAll('#addOverlay .sheet-tabs button').forEach(b=>b.classList.toggle('active', b.dataset.atab===t));
+  document.getElementById('addRecipePane').style.display = t==='recipe' ? '' : 'none';
+  document.getElementById('addIngredientPane').style.display = t==='ingredient' ? '' : 'none';
+  document.getElementById('addCustomPane').style.display = t==='custom' ? '' : 'none';
+  if(t==='recipe' || t==='ingredient') renderPickList(t);
+}
+
+function renderPickList(type){
+  const q = (document.getElementById(type+'Search').value||'').toLowerCase();
+  const items = type==='recipe' ? state.recipes : state.ingredients;
+  const filtered = items.filter(i=>i.name.toLowerCase().includes(q));
+  const el = document.getElementById(type+'PickList');
+  if(filtered.length===0){
+    el.innerHTML = `<div class="empty">No ${type}s saved yet. Add one from the ${type==='recipe'?'Recipes':'Ingredients'} tab.</div>`;
+    return;
+  }
+  el.innerHTML = filtered.map(i=>{
+    const macros = type==='recipe'
+      ? `${i.calories} cal · P${i.protein} C${i.carbs} F${i.fat}`
+      : `per ${i.amount}${i.unit} · ${i.calories} cal · P${i.protein} C${i.carbs} F${i.fat}`;
+    return `<div class="pick" onclick='openQtyPicker("${type}","${i.id}")'>
+      <div><div class="n">${i.name}</div><div class="m mono">${macros}</div></div>
+      <div style="color:var(--text-dim); font-size:20px;">›</div>
+    </div>`;
+  }).join('');
+}
+
+function openQtyPicker(type, id){
+  const item = (type==='recipe' ? state.recipes : state.ingredients).find(i=>i.id===id);
+  if(!item) return;
+  state.pendingPick = { type, item, qty: type==='recipe' ? 1 : item.amount };
+  document.getElementById('qtyTitle').textContent = item.name;
+  renderQtyBody();
+  document.getElementById('addOverlay').classList.remove('open');
+  document.getElementById('qtyOverlay').classList.add('open');
+}
+
+function renderQtyBody(){
+  const p = state.pendingPick;
+  const isRecipe = p.type==='recipe';
+  const step = isRecipe ? 0.5 : (p.item.amount <= 5 ? 1 : Math.round(p.item.amount*0.1) || 1);
+  const label = isRecipe ? `${p.qty}×` : `${p.qty} ${p.item.unit}`;
+  const scale = isRecipe ? p.qty : (p.qty / p.item.amount);
+  const c = Math.round(p.item.calories*scale), pr=Math.round(p.item.protein*scale), cb=Math.round(p.item.carbs*scale), f=Math.round(p.item.fat*scale), fib=Math.round((p.item.fiber||0)*scale);
+  document.getElementById('qtyBody').innerHTML = `
+    <div class="stepper">
+      <button onclick="adjustQty(-${step})">−</button>
+      <div class="val mono">${label}</div>
+      <button onclick="adjustQty(${step})">+</button>
+    </div>
+    <div class="card"><div class="macros mono">${c} cal · P${pr} · C${cb} · F${f} · Fib ${fib}</div></div>
+    <button class="btn primary block" onclick="confirmLog()">Add to ${state.person==='julia'?'Julia':'Austin'}'s log</button>
+  `;
+}
+function adjustQty(delta){
+  const p = state.pendingPick;
+  p.qty = Math.max(p.type==='recipe' ? 0.5 : 1, +(p.qty + delta).toFixed(2));
+  renderQtyBody();
+}
+async function confirmLog(){
+  const p = state.pendingPick;
+  const isRecipe = p.type==='recipe';
+  const scale = isRecipe ? p.qty : (p.qty / p.item.amount);
+  await logEntryObject({
+    id: uid(),
+    name: p.item.name + (isRecipe && p.qty!==1 ? ` (${p.qty}×)` : (!isRecipe ? ` — ${p.qty}${p.item.unit}` : '')),
+    calories: p.item.calories*scale, protein: p.item.protein*scale, carbs: p.item.carbs*scale,
+    fat: p.item.fat*scale, fiber: (p.item.fiber||0)*scale
+  });
+  closeSheet('qtyOverlay');
+}
+
+async function logCustom(){
+  const name = document.getElementById('customName').value.trim() || 'Custom entry';
+  const obj = {
+    id: uid(), name,
+    calories: +document.getElementById('customCal').value||0,
+    protein: +document.getElementById('customP').value||0,
+    carbs: +document.getElementById('customC').value||0,
+    fat: +document.getElementById('customF').value||0,
+    fiber: +document.getElementById('customFib').value||0
+  };
+  await logEntryObject(obj);
+  ['customName','customCal','customP','customC','customF','customFib'].forEach(id=>document.getElementById(id).value='');
+  closeSheet('addOverlay');
+}
+
+// ---- Import recipes from Claude ----
+function openImportForm(){
+  document.getElementById('importText').value = '';
+  document.getElementById('importError').style.display = 'none';
+  document.getElementById('importOverlay').classList.add('open');
+}
+async function importRecipes(){
+  const raw = document.getElementById('importText').value.trim();
+  const errEl = document.getElementById('importError');
+  errEl.style.display = 'none';
+  if(!raw) return;
+  let parsed;
+  try{ parsed = JSON.parse(raw); }
+  catch(e){ errEl.textContent = "Couldn't read that — make sure you pasted the whole code block, unedited."; errEl.style.display='block'; return; }
+  const list = Array.isArray(parsed) ? parsed : [parsed];
+  let added = 0;
+  for(const r of list){
+    if(!r || !r.name) continue;
+    state.recipes.push({
+      id: uid(), name: String(r.name),
+      calories: +r.calories||0, protein: +r.protein||0, carbs: +r.carbs||0,
+      fat: +r.fat||0, fiber: +r.fiber||0
+    });
+    added++;
+  }
+  if(added===0){ errEl.textContent = "No valid recipes found in that paste."; errEl.style.display='block'; return; }
+  await saveLibrary();
+  closeSheet('importOverlay');
+  renderRecipeManageList();
+}
+
+// ---- Recipes management ----
+function openRecipeForm(){
+  ['rfName','rfCal','rfP','rfC','rfF','rfFib'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('recipeFormOverlay').classList.add('open');
+}
+async function saveRecipe(){
+  const name = document.getElementById('rfName').value.trim();
+  if(!name) return;
+  state.recipes.push({
+    id: uid(), name,
+    calories: +document.getElementById('rfCal').value||0,
+    protein: +document.getElementById('rfP').value||0,
+    carbs: +document.getElementById('rfC').value||0,
+    fat: +document.getElementById('rfF').value||0,
+    fiber: +document.getElementById('rfFib').value||0
+  });
+  await saveLibrary();
+  closeSheet('recipeFormOverlay');
+  renderRecipeManageList();
+}
+function renderRecipeManageList(){
+  const el = document.getElementById('recipeList');
+  if(state.recipes.length===0){ el.innerHTML = `<div class="empty">No recipes saved yet. Save one to log it in a single tap next time.</div>`; return; }
+  el.innerHTML = state.recipes.map(r=>`
+    <div class="card">
+      <div class="name">${r.name}</div>
+      <div class="macros mono">${r.calories} cal · P${r.protein} · C${r.carbs} · F${r.fat} · Fib ${r.fiber||0}</div>
+      <div class="card-actions"><button class="btn danger" onclick="deleteRecipe('${r.id}')">Delete</button></div>
+    </div>`).join('');
+}
+async function deleteRecipe(id){
+  state.recipes = state.recipes.filter(r=>r.id!==id);
+  await saveLibrary();
+  renderRecipeManageList();
+}
+
+// ---- Ingredients management ----
+function openIngredientForm(){
+  ['ifName','ifAmt','ifUnit','ifCal','ifP','ifC','ifF','ifFib'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('ifAmt').value = 100;
+  document.getElementById('ifUnit').value = 'g';
+  document.getElementById('ingredientFormOverlay').classList.add('open');
+}
+async function saveIngredient(){
+  const name = document.getElementById('ifName').value.trim();
+  if(!name) return;
+  state.ingredients.push({
+    id: uid(), name,
+    amount: +document.getElementById('ifAmt').value||100,
+    unit: document.getElementById('ifUnit').value.trim()||'g',
+    calories: +document.getElementById('ifCal').value||0,
+    protein: +document.getElementById('ifP').value||0,
+    carbs: +document.getElementById('ifC').value||0,
+    fat: +document.getElementById('ifF').value||0,
+    fiber: +document.getElementById('ifFib').value||0
+  });
+  await saveLibrary();
+  closeSheet('ingredientFormOverlay');
+  renderIngredientManageList();
+}
+function renderIngredientManageList(){
+  const el = document.getElementById('ingredientList');
+  if(state.ingredients.length===0){ el.innerHTML = `<div class="empty">No ingredients saved yet.</div>`; return; }
+  el.innerHTML = state.ingredients.map(i=>`
+    <div class="card">
+      <div class="name">${i.name}</div>
+      <div class="macros mono">per ${i.amount}${i.unit} · ${i.calories} cal · P${i.protein} · C${i.carbs} · F${i.fat} · Fib ${i.fiber||0}</div>
+      <div class="card-actions"><button class="btn danger" onclick="deleteIngredient('${i.id}')">Delete</button></div>
+    </div>`).join('');
+}
+async function deleteIngredient(id){
+  state.ingredients = state.ingredients.filter(i=>i.id!==id);
+  await saveLibrary();
+  renderIngredientManageList();
+}
+
+// ---- init ----
+async function init(){
+  document.querySelector('.person-toggle button[data-p="julia"]').classList.add('active');
+  await loadLibrary();
+  await refreshDate();
+}
+init();
+</script>
+</body>
+</html>
